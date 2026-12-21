@@ -9,10 +9,10 @@ if [ "$#" -ne 2 ]; then
 fi
 
 # Check environment variables
-if [ -z "$DOCKER_USERNAME" ] || [ -z "$DOCKER_PASSWORD" ]; then
-    echo "Error: DOCKER_USERNAME and DOCKER_PASSWORD must be set."
-    exit 1
-fi
+#if [ -z "$DOCKER_USERNAME" ] || [ -z "$DOCKER_PASSWORD" ]; then
+#    echo "Error: DOCKER_USERNAME and DOCKER_PASSWORD must be set."
+#    exit 1
+#fi
 
 # Read arguments
 GITHUB_REPO="https://github.com/$1"
