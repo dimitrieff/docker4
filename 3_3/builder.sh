@@ -22,7 +22,7 @@ DOCKER_REPO="$2"
 REPO_DIR=$(basename "$GITHUB_REPO" .git)
 
 # Login to Docker Hub
-echo "$DOCKER_PASSWORD" | docker login \
+echo "$DOCKER_PWD" | docker login \
     --username "$DOCKER_USERNAME" \
     --password-stdin
 
