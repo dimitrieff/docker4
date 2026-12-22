@@ -1,0 +1,31 @@
+FROM ubuntu:latest
+
+EXPOSE 5001
+
+WORKDIR /usr/src/app
+
+RUN apt-get update
+
+RUN apt-get install curl -y
+
+RUN curl -sL https://deb.nodesource.com/setup_16.x | bash
+
+RUN apt install nodejs -y
+
+RUN useradd -m appuser
+
+COPY code/example-frontend .
+
+RUN npm install
+
+ENV REACT_APP_BACKEND_URL=http://localhost:8080
+
+RUN npm run build
+
+RUN npm install -g serve
+
+RUN chown appuser .
+
+USER appuser
+
+CMD ["serve", "-s", "-l", "5001", "build"]
