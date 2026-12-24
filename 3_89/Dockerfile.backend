@@ -1,18 +1,6 @@
-FROM golang:1.16-alpine
+FROM golang:1.16-alpine AS builder
 
 ENV REQUEST_ORIGIN="http://localhost:5001"
-
-EXPOSE 8080
-
-#RUN apt-get update
-
-#RUN apt-get install curl -y
-
-#RUN curl -LO https://go.dev/dl/go1.16.linux-amd64.tar.gz
-
-#RUN tar -C /usr/local -xzf go1.16.linux-amd64.tar.gz
-
-#ENV PATH="/usr/local/go/bin:${PATH}"
 
 WORKDIR /usr/src/app
 
@@ -20,8 +8,16 @@ COPY code/example-backend .
 
 RUN adduser -D appuser && \
     chown appuser . && \
-    go build
+    CGO_ENABLED=0 GOOS=linux go build
 
-USER appuser
+FROM scratch
+
+WORKDIR /myapp
+
+COPY --from=builder /usr/src/app/ /myapp
+
+ENV REQUEST_ORIGIN=http://localhost:5001
+
+EXPOSE 8080
 
 CMD ["./server"]
